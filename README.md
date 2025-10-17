@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Passport Book
+
+A virtual passport stamp collection application built with Next.js, TypeScript, and Prisma.
+
+## Features
+
+- **User Authentication**: Sign up and sign in with email/password
+- **Role-based Access**: Separate interfaces for regular users and admin users
+- **Stamp Management**: Admins can upload JPG/PNG stamp images
+- **Virtual Passport**: Users can place stamps anywhere on their passport pages
+- **PDF Export**: Generate and download passport pages as PDFs
+- **Multi-page Support**: Navigate between different passport pages
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd my-passport-book
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up the database:
+```bash
+npx prisma migrate dev
+npm run db:seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Default Accounts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The seed script creates two default accounts for testing:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Admin User**: 
+  - Email: `admin@passportbook.com`
+  - Password: `admin123`
+  - Role: Admin (can upload stamps)
 
-## Deploy on Vercel
+- **Regular User**:
+  - Email: `user@passportbook.com` 
+  - Password: `user123`
+  - Role: User (can create passport pages)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Usage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### For Regular Users
+
+1. Sign in with your account
+2. Navigate to "My Passport" to access your passport book
+3. Select stamps from the available stamps panel
+4. Click on the passport page to place stamps
+5. Save your page and export as PDF when ready
+
+### For Admin Users
+
+1. Sign in with an admin account
+2. Navigate to "Admin Panel"
+3. Upload new stamp images (JPG/PNG, max 5MB)
+4. Manage existing stamps (view and delete)
+
+## Technology Stack
+
+- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes, NextAuth.js
+- **Database**: SQLite with Prisma ORM
+- **File Upload**: Multer for handling image uploads
+- **PDF Generation**: jsPDF for creating downloadable PDFs
+- **UI Components**: Radix UI primitives
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js app router
+│   ├── api/               # API routes
+│   ├── auth/              # Authentication pages
+│   ├── admin/             # Admin panel
+│   └── passport/          # Passport interface
+├── components/            # Reusable components
+├── lib/                   # Utilities and configurations
+└── prisma/               # Database schema and migrations
+```
+
+## API Endpoints
+
+- `POST /api/auth/register` - User registration
+- `GET /api/admin/stamps` - Get all stamps (admin only)
+- `POST /api/admin/stamps` - Upload new stamp (admin only)
+- `DELETE /api/admin/stamps/[id]` - Delete stamp (admin only)
+- `GET /api/stamps` - Get available stamps
+- `GET /api/passport/page/[page]` - Get passport page data
+- `POST /api/passport/page/[page]` - Save passport page data
+- `POST /api/passport/pdf` - Generate PDF
+
+## Database Schema
+
+- **User**: User accounts with roles (USER/ADMIN)
+- **Stamp**: Uploaded stamp images with metadata
+- **PassportPage**: User's passport pages with placed stamps
+- **Account/Session**: NextAuth.js authentication tables
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
